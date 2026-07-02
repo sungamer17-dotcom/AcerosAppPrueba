@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.CrearUsuario"
+             Title="CrearUsuario">
+    <Grid RowDefinitions=".3*, .7*" >
+        <Image Aspect="AspectFill" Source="fondoaceros.jpg"/>
+        <Grid BackgroundColor="#FFF" Opacity=".7"/>
+        <Image Aspect="AspectFit" 
+           HeightRequest="150" 
+           Source="logopreview.png"/>
+        <Grid Grid.Row="1">
+            <RoundRectangle Margin="-5,-30,-5,-2"
+                        CornerRadius="30,30,0,0"
+                        Fill="White"/>
+            <VerticalStackLayout Margin="30,0,30,0">
+                <Label FontAttributes="Bold"
+                   FontFamily="AwesomeSolid"
+                   FontSize="Medium"
+                   Text="Crea tu usuario"
+                   TextColor="MidnightBlue"/>
+                <Grid Margin="0,30,0,0" ColumnDefinitions=".2*,.8*">
+                    <RoundRectangle Background="#EAF4FB"
+                                CornerRadius="10"
+                                HeightRequest="60"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                WidthRequest="60" />
+                    <Image HorizontalOptions="Center">
+                        <Image.Source>
+                            <FontImageSource
+                            FontFamily="AwesomeSolid"
+                            Glyph="&#xf007;"
+                            Size="35"
+                            Color="MidnightBlue"/>
+                        </Image.Source>
+                    </Image>
+                    <Entry Grid.Column="1"
+                       Placeholder="Usuario"
+                       Text=""
+                       VerticalOptions="Center"/>
+                </Grid>
+                <Grid Margin="0,30,0,0" ColumnDefinitions=".2*,.8*">
+                    <RoundRectangle Background="#EAF4FB"
+                                    CornerRadius="10"
+                                    HeightRequest="60"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    WidthRequest="60" />
+                    <Image HorizontalOptions="Center">
+                        <Image.Source>
+                            <FontImageSource
+                                FontFamily="AwesomeSolid"
+                                Glyph="&#xf007;"
+                                Size="35"
+                                Color="MidnightBlue"/>
+                        </Image.Source>
+                    </Image>
+                    <Entry Grid.Column="1"
+                           Placeholder="Usuario"
+                           Text=""
+                           VerticalOptions="Center"/>
+                </Grid>
+                <Grid Margin="0,30,0,0" ColumnDefinitions=".2*,.8*">
+                    <RoundRectangle Background="#EAF4FB"
+                                    CornerRadius="10"
+                                    HeightRequest="60"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    WidthRequest="60" />
+                    <Image HorizontalOptions="Center">
+                        <Image.Source>
+                            <FontImageSource
+                            FontFamily="AwesomeSolid"
+                            Glyph="&#xf084;"
+                            Size="35"
+                            Color="MidnightBlue"/>
+                        </Image.Source>
+                    </Image>
+                    <Entry Grid.Column="1"
+                       Placeholder="Contraseña"
+                       IsPassword="True"
+                       Text=""
+                       VerticalOptions="Center"/>
+                </Grid>
+                <Button
+                    Margin="0,20,0,0"
+                    BackgroundColor="MidnightBlue"
+                    HeightRequest="50"
+                    Text="Iniciar"
+                    TextColor="#E6E8F5" />
+                <Button
+                    Margin="0,60,0,0"
+                    BackgroundColor="#F2F4FA"
+                    HeightRequest="50"
+                    Text="Crear Usuario"
+                    TextColor="MidnightBlue" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

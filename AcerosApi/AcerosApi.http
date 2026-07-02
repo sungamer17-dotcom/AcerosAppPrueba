@@ -1,0 +1,6 @@
+@AcerosApi_HostAddress = http://localhost:5253
+
+GET {{AcerosApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.TicketEntregaMaterial"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+    <Border BackgroundColor="White" Stroke="Black" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="20" Margin="20" WidthRequest="380">
+        <VerticalStackLayout Spacing="15">
+            <!--LOGO-->
+            <Image Source="acerossinfondo.png" HeightRequest="70" Aspect="AspectFit" HorizontalOptions="Center"/>
+            <BoxView HeightRequest="1" Color="Gray" HorizontalOptions="Fill"/>
+            <Grid>
+                <Button Text="GUARDAR" Clicked="OnGuardarPdfClicked" HorizontalOptions="Center"/>
+            </Grid>
+        </VerticalStackLayout>
+    </Border>
+</toolkit:Popup>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="AcerosApp.Views.OrdenCompraInformacion">
+    <VerticalStackLayout Padding="30" Spacing="5" BackgroundColor="White">
+        <Border Stroke="#E0E4EC" StrokeShape="RoundRectangle 12" BackgroundColor="White" Padding="15,10">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,2" Radius="4" Opacity="0.05"/>
+            </Border.Shadow>
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <!--TÍTULO-->
+                    <Label Text="RECEPCIÓN DE ORDEN DE COMPRA" FontSize="16" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" TextColor="MidnightBlue"/>
+                    <!--<Button Grid.Column="1" Text="X" FontAttributes="Bold" BackgroundColor="Transparent" TextColor="Red" FontSize="18" WidthRequest="40" HeightRequest="40" Padding="0" Clicked="OnCloseClicked"/>-->
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+        <Label Text="DATOS DE LA ORDEN DE COMPRA" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+        <HorizontalStackLayout Spacing="0">
+            <Label Text="FOLIO: " TextColor="MidnightBlue" FontSize="16" FontAttributes="Bold"/>
+            <Label x:Name="lblFolioOC" TextColor="Orange" FontSize="16"/>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout Spacing="0">
+            <Label Text="CLIENTE: " TextColor="MidnightBlue" FontSize="16" FontAttributes="Bold"/>
+            <Label x:Name="lblProveedor" TextColor="Black" FontSize="16"/>
+        </HorizontalStackLayout>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="2">
+            <Label Grid.Column="0" Text="FECHA:" TextColor="MidnightBlue" FontSize="16" FontAttributes="Bold" VerticalOptions="Center"/>
+            <DatePicker Grid.Column="1" x:Name="dtpFechaDocumento" WidthRequest="120" TextColor="Black" Format="dd/MM/yyyy" FontSize="16" HorizontalOptions="Start"/>
+        </Grid>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="2">
+            <Label Grid.Column="0" Text="Folio Documento:" VerticalOptions="Center" TextColor="MidnightBlue" FontAttributes="Bold"/>
+            <Entry Grid.Column="1" x:Name="txtFolioDocumento" Placeholder=""/>
+        </Grid>
+        <ScrollView Orientation="Horizontal">
+            <VerticalStackLayout Spacing="0">
+                <Grid RowDefinitions="Auto,*">
+                    <!--ENCABEZADO-->
+                    <Grid Grid.Row="0" BackgroundColor="MidnightBlue" ColumnDefinitions="100,100,100,100,100" Padding="5">
+                        <Label Grid.Column="0" Text="Producto" TextColor="White" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="Código" TextColor="White" FontAttributes="Bold"/>
+                        <Label Grid.Column="2" Text="Marca" TextColor="White" FontAttributes="Bold"/>
+                        <Label Grid.Column="3" Text="Solicitado" TextColor="White" FontAttributes="Bold"/>
+                        <Label Grid.Column="4" Text="Recibida" TextColor="White" FontAttributes="Bold"/>
+                    </Grid>
+                    <!--DATOS-->
+                    <CollectionView Grid.Row="1" x:Name="cvProductos" HeightRequest="200" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid RowDefinitions="Auto,1" ColumnDefinitions="100,100,100,100,100" Padding="5">
+                                    <Label Grid.Column="0" Text="{Binding Descripcion}" FontSize="12" TextColor="Black"/>
+                                    <Label Grid.Column="1" Text="{Binding Codigo}" FontSize="12" TextColor="Black"/>
+                                    <Label Grid.Column="2" Text="{Binding Marca}" FontSize="12" TextColor="Black"/>
+                                    <Label Grid.Column="3" Text="{Binding CantidadSolicitada}" FontSize="12" TextColor="Black" HorizontalOptions="End"/>
+                                    <Entry Grid.Column="4" Text="{Binding CantidadRecibida}" FontSize="12" WidthRequest="50" Margin="0,-20,0,0" Keyboard="Numeric" HorizontalTextAlignment="End" VerticalOptions="Center" TextChanged="CantidadRecibida_TextChanged" Unfocused="CantidadRecibida_Unfocused" Completed="CantidadRecibida_Completed" Focused="CantidadRecibida_Focused"/>
+                                    <!--<Label Grid.Column="5" Text="{Binding CantidadPaquete}" FontSize="12" TextColor="Black"/>
+                                    <Label Grid.Column="6" Text="{Binding PiezaPaquete}" FontSize="12" TextColor="Black"/>
+                                    <Label Grid.Column="7" Text="{Binding CostoPorPieza}" FontSize="12" TextColor="Black"/>
+                                    <Label Grid.Column="8" Text="{Binding IDProducto}" FontSize="12" TextColor="Black"/>
+                                    <Label Grid.Column="9" Text="{Binding PFamilia}" FontSize="12" TextColor="Black"/>
+                                    <Label Grid.Column="10" Text="{Binding Subproductos}" FontSize="12" TextColor="Black"/>-->
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+        <ScrollView>
+            <VerticalStackLayout Padding="10" Spacing="5">
+                <Label Text="Comentarios y Observaciones" FontAttributes="Bold" TextColor="MidnightBlue"/>
+                <Editor x:Name="txtObservaciones" AutoSize="TextChanges" HeightRequest="80" VerticalOptions="Start"/>
+            </VerticalStackLayout>
+        </ScrollView>
+        <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
+            <Button Text="GUARDAR" Clicked="OnGuardarClicked" BackgroundColor="Green" TextColor="White" />
+            <Button Text="CANCELAR RECEPCION" Clicked="OnCancelarClicked" BackgroundColor="Red" TextColor="White" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</toolkit:Popup>

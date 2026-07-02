@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="clr-namespace:CommunityToolkit.Maui.Views;assembly=CommunityToolkit.Maui"
+             x:Class="AcerosApp.Views.EditarCarritoPopup"
+             xmlns:models="clr-namespace:AcerosApp.Models"
+             x:Name="PopupEditar">
+    <Border BackgroundColor="White" WidthRequest="350" Padding="20" StrokeThickness="0">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="20"/>
+        </Border.StrokeShape>
+
+        <VerticalStackLayout x:Name="ContenedorPrincipal" Spacing="15">
+            <VerticalStackLayout.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnFondo_Tapped" />
+            </VerticalStackLayout.GestureRecognizers>
+            <Label Text="EDITAR CARRITO" FontAttributes="Bold" HorizontalOptions="Center" TextColor="MidnightBlue"/>
+
+            <!-- SECCIÓN CLIENTE -->
+            <VerticalStackLayout Spacing="5">
+                <HorizontalStackLayout Spacing="5">
+                    <Label Text="Cliente:" FontSize="12" TextColor="Gray"/>
+                    <Label Text="{Binding ClienteSeleccionado.Nombre}"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="MidnightBlue"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <SearchBar x:Name="ClienteSearchBar" Placeholder="Buscar cliente..." 
+                           SearchCommand="{Binding BuscarClienteCommand}"
+                           Text="{Binding TextoBusqueda}"/>
+
+                <!-- Lista de resultados rápida -->
+                <CollectionView ItemsSource="{Binding ResultadosClientes}" HeightRequest="120"
+                                IsVisible="{Binding MostrarResultados}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ClienteModel">
+                            <Grid Padding="10" BackgroundColor="#01000000">
+                                <Label Text="{Binding Nombre}" TextColor="Black" FontSize="14" InputTransparent="True"/>
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Tapped="OnClienteTapped"/>
+                                </Grid.GestureRecognizers>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!--<Label Text="{Binding ClienteSeleccionado.Nombre}" FontAttributes="Bold" TextColor="MidnightBlue"/>-->
+            </VerticalStackLayout>
+
+            <Line X2="300" Stroke="LightGray" HorizontalOptions="Center"/>
+
+            <!-- SELECTORES TIPO PAGO Y ENTREGA -->
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,10">
+                <!-- 1. LOS SELECTORES (Fila 0) -->
+                <Grid Grid.Row="0" ColumnDefinitions="*,*" ColumnSpacing="10" Padding="0,0,0,10">
+                    <!-- Selector Entrega -->
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="Forma Entrega:" FontSize="12" TextColor="Gray"/>
+                        <Border Stroke="LightGray" StrokeShape="RoundRectangle 5" Padding="10,5" BackgroundColor="White">
+                            <Label Text="{Binding EntregaSeleccionada}" VerticalOptions="Center"/>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnToggleEntrega_Tapped"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Selector Pago -->
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="Tipo Pago:" FontSize="12" TextColor="Gray"/>
+                        <Border Stroke="LightGray" StrokeShape="RoundRectangle 5" Padding="10,5" BackgroundColor="White">
+                            <Label Text="{Binding PagoSeleccionado}" VerticalOptions="Center"/>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnTogglePago_Tapped"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+                <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10" Padding="0,0,0,10">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="Tipo Inventario:" FontSize="12" TextColor="Gray"/>
+                        <Border Stroke="LightGray" StrokeShape="RoundRectangle 5" Padding="10,5" BackgroundColor="White">
+                            <Label Text="{Binding InventarioSeleccionado}" VerticalOptions="Center"/>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnToggleInventario_Tapped"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </VerticalStackLayout>
+                    <!--Selector Fecha-->
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="Fecha Envio:" FontSize="12" TextColor="Gray"/>
+                        <Border Stroke="LightGray" StrokeShape="RoundRectangle 5" Padding="10,0" BackgroundColor="White">
+                            <DatePicker Date="{Binding FechaEnvio, Mode=TwoWay}"
+                                        MinimumDate="{Binding FechaMinima}"
+                                        Format="dd/MM/yyyy"
+                                        TextColor="Black"
+                                        FontSize="15"
+                                        HorizontalOptions="Fill"
+                                        VerticalOptions="Center"
+                                        Margin="0,5"/>
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+                <!-- 2. BOTONES DE FONDO (Filas 1 y 2) -->
+                <Button Grid.Row="2" Text="GUARDAR CAMBIOS" Margin="0,10" Command="{Binding GuardarCommand}"/>
+                <Button Grid.Row="3" Text="Cancelar" Clicked="OnCancelarClicked" BackgroundColor="DimGray"/>
+                <!-- 3. EL PANEL FLOTANTE (Como tu buscador) -->
+                <!-- El Margin es la clave: 55 o 60 lo baja justo debajo de los títulos -->
+                <Border x:Name="PanelOpciones"
+                        Grid.Row="0" 
+                        Grid.RowSpan="3"
+                        IsVisible="False"
+                        BackgroundColor="White"
+                        Stroke="Gray"
+                        StrokeShape="RoundRectangle 10"
+                        ZIndex="100"
+                        VerticalOptions="Start"
+                        HorizontalOptions="Fill"
+                        HeightRequest="120"
+                        Margin="0,55,0,0" 
+                        Shadow="{Shadow Brush=Black, Offset='0,5', Radius=20, Opacity=0.3}">
+                    <CollectionView x:Name="ListaOpciones" SelectionMode="Single" SelectionChanged="ListaOpciones_SelectionChanged">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid x:Name="ContenedorItem" Padding="15">
+                                    <!-- Estados visuales para el color naranja -->
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup Name="CommonStates">
+                                            <VisualState Name="Normal" />
+                                            <VisualState Name="Selected">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="Orange" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+
+                                    <Label Text="{Binding .}" 
+                                           TextColor="Black" 
+                                           FontSize="16" 
+                                           VerticalOptions="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+    </Border>
+</toolkit:Popup>

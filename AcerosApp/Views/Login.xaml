@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.Login"
+             Title="Login"
+             NavigationPage.HasNavigationBar="False">
+    <Grid x:Name="MainContent" RowDefinitions=".3*, .7*, Auto" >
+        <Image Aspect="AspectFill" Source="fondoaceros.jpg"/>
+        <Grid BackgroundColor="#FFF" Opacity=".7"/>
+        <!--<Grid ColumnDefinitions="*,*">
+            
+        </Grid>-->
+        <Image Aspect="AspectFit" 
+               HeightRequest="150" 
+               Source="logopreview.png"/>
+        <Grid Grid.Row="1">
+            <RoundRectangle Margin="-5,-30,-5,-2"
+                            CornerRadius="30,30,0,0"
+                            Fill="White"/>
+            <VerticalStackLayout Margin="30,0,30,0">
+                <Label FontAttributes="Bold"
+                       FontFamily="AwesomeSolid"
+                       FontSize="Medium"
+                       Text="¡Bienvenido!"
+                       TextColor="MidnightBlue"/>
+                <Label FontFamily="Acens"
+                       Text="Iniciar sesión para continuar"
+                       TextColor="#A3A3A4"/>
+                <Grid Margin="0,30,0,0" ColumnDefinitions=".2*,.8*">
+                    <RoundRectangle Background="#EAF4FB"
+                                    CornerRadius="10"
+                                    HeightRequest="60"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    WidthRequest="60" />
+                    <Image HorizontalOptions="Center">
+                        <Image.Source>
+                            <FontImageSource
+                                FontFamily="AwesomeSolid"
+                                Glyph="&#xf007;"
+                                Size="35"
+                                Color="MidnightBlue"/>
+                        </Image.Source>
+                    </Image>
+                    <Entry Grid.Column="1"
+                           x:Name="NombreUsuario"
+                           Placeholder="Usuario"
+                           Text=""
+                           VerticalOptions="Center"
+                           Completed="NombreUsuario_Completed"
+                           TextChanged="NombreUsuario_TextChanged"
+                           Focused="NombreUsuario_Focused"
+                           Unfocused="NombreUsuario_Unfocused"/>
+                </Grid>
+                <Grid Margin="0,30,0,0" ColumnDefinitions=".2*,.8*">
+                    <RoundRectangle Background="#EAF4FB"
+                    CornerRadius="10"
+                    HeightRequest="60"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    WidthRequest="60" />
+                    <Image HorizontalOptions="Center">
+                        <Image.Source>
+                            <FontImageSource
+                                FontFamily="AwesomeSolid"
+                                Glyph="&#xf084;"
+                                Size="35"
+                                Color="MidnightBlue"/>
+                        </Image.Source>
+                    </Image>
+                    <Grid Grid.Column="1"
+                          ColumnDefinitions="*,Auto"
+                          VerticalOptions="Center">
+                        <Entry x:Name="Contraseña"
+                               Placeholder="Contraseña"
+                               IsPassword="True"
+                               Text=""
+                               VerticalOptions="Center"
+                               Completed="Contraseña_Completed"
+                               Grid.Column="0"/>
+                        <ImageButton x:Name="VerContraseña"
+                                     WidthRequest="40"
+                                     HeightRequest="40"
+                                     Padding="8"
+                                     BackgroundColor="Transparent"
+                                     Clicked="VerContraseña_Clicked"
+                                     Grid.Column="1"
+                                     VerticalOptions="Center">
+                            <ImageButton.Source>
+                                <FontImageSource x:Name="IconoOjo"
+                                                 FontFamily="AwesomeSolid"
+                                                 Glyph="&#xf06e;"
+                                                 Size="25"
+                                                 Color="MidnightBlue"/>
+                            </ImageButton.Source>
+                        </ImageButton>
+                    </Grid>
+                </Grid>
+                <Button
+                    x:Name="InicioSesion"
+                    Clicked="InicioSesion_Clicked"
+                    Margin="0,20,0,0"
+                    BackgroundColor="MidnightBlue"
+                    HeightRequest="50"
+                    Text="Iniciar"
+                    TextColor="#E6E8F5" />
+                <Button
+                    x:Name="CrearUsuario"
+                    Clicked="CrearUsuario_Clicked"
+                    Margin="0,60,0,0"
+                    BackgroundColor="#F2F4FA"
+                    HeightRequest="50"
+                    Text="Crear Usuario"
+                    TextColor="MidnightBlue" />
+            </VerticalStackLayout>
+            <Border x:Name="FrameSugerencias"
+                    IsVisible="False"
+                    ZIndex="50"
+                    VerticalOptions="Start"
+                    HorizontalOptions="Fill"
+                    Margin="85,115,30,0"
+                    StrokeThickness="1"
+                    Stroke="#D0E4F1"
+                    BackgroundColor="White">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"/>
+                </Border.StrokeShape>
+                <CollectionView x:Name="ListaSugerencias"
+                        MaximumHeightRequest="180">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding .}" Padding="15,10" FontSize="16" TextColor="Black">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnUsuarioSugeridoTapped" CommandParameter="{Binding .}"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+        </Grid>
+        <Grid x:Name="LoaderOverlay"
+              BackgroundColor="#803B5998"
+              IsVisible="False"
+              InputTransparent="False"
+              Grid.RowSpan="3">
+            <!-- Bloqueador de gestos (Truco extra) -->
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer />
+            </Grid.GestureRecognizers>
+            <ActivityIndicator x:Name="Loader"
+                               IsRunning="False"
+                               Color="MidnightBlue"
+                               WidthRequest="60"
+                               HeightRequest="60"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+        </Grid>
+        <!-- Version -->
+        <Label x:Name="VersionLabel"
+               TextColor="Gray"
+               FontSize="12"
+               HorizontalOptions="Center"
+               VerticalOptions="End"
+               Margin="0,0,0,10"
+               Grid.RowSpan="2"/>
+        <!-- Capa de bloqueo y barra de progreso (Actualizacion)-->
+        <Grid x:Name="DownloadOverlay" 
+              IsVisible="False" 
+              BackgroundColor="#80000000" 
+              Grid.RowSpan="3"
+              InputTransparent="False"
+              CascadeInputTransparent="False"
+              ZIndex="999">
+            <Frame VerticalOptions="Center" 
+                   HorizontalOptions="Center" 
+                   BackgroundColor="White" 
+                   CornerRadius="10" 
+                   Padding="20" 
+                   WidthRequest="300">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Descargando actualización..." 
+                           TextColor="Black" 
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center" />
+                    <ProgressBar x:Name="UpdateProgressBar" 
+                                 Progress="0" 
+                                 ProgressColor="#F57C00" 
+                                 HeightRequest="10" />
+                    <Label x:Name="PercentLabel" 
+                           Text="0%" 
+                           TextColor="Gray" 
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+    </Grid>
+</ContentPage>

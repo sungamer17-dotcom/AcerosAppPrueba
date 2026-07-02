@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.Carrito"
+             BackgroundColor="#F5F5F5">
+    <Shell.TitleView>
+        <Grid  ColumnDefinitions="Auto, *, Auto" 
+           HorizontalOptions="FillAndExpand" 
+           VerticalOptions="Center"
+           Padding="0">
+            <Image Grid.Column="1"
+               Source="acerossinfondo.png"
+               HeightRequest="70"
+               Aspect="AspectFit"
+               HorizontalOptions="Center"/>
+        </Grid>
+    </Shell.TitleView>
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- 1. ENCABEZADO: Información de Venta -->
+        <Border Grid.Row="0" Margin="10" Padding="15" BackgroundColor="WhiteSmoke" IsVisible="{Binding ExisteProductos}">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10"/>
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.1"/>
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*, Auto">
+                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                    <Label Text="INFORMACION DEL CARRITO" FontSize="10" TextColor="#707070" FontAttributes="Bold" CharacterSpacing="1"/>
+                    <Label Text="{Binding NombreCliente}" FontAttributes="Bold" TextColor="MidnightBlue" FontSize="18"/>
+                    <HorizontalStackLayout Spacing="15" Margin="0,5,0,0">
+                        <HorizontalStackLayout Spacing="5">
+                            <Label FontFamily="AwesomeSolid" Text="&#xf09d;" FontSize="14" TextColor="Black" VerticalOptions="Center"/>
+                            <Label Text="{Binding TipoPago, StringFormat='Pago: {0}'}" FontSize="13" TextColor="#505050"/>
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="5">
+                            <Label FontFamily="AwesomeSolid" Text="&#xf0d1;" FontSize="14" TextColor="Black" VerticalOptions="Center"/>
+                            <Label Text="{Binding FormaEntrega, StringFormat='Entrega: {0}'}" FontSize="13" TextColor="#505050"/>
+                        </HorizontalStackLayout>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="15" Margin="0,2,0,0">
+                        <HorizontalStackLayout Spacing="5">
+                            <Label FontFamily="AwesomeSolid" Text="&#xf494;" FontSize="14" TextColor="Black" VerticalOptions="Center"/>
+                            <Label Text="{Binding Inventario, StringFormat='Tipo Inv: {0}'}" FontSize="13" TextColor="#505050"/>
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="5">
+                            <Label FontFamily="AwesomeSolid" Text="&#xf073;" FontSize="14" TextColor="Black" VerticalOptions="Center"/>
+                            <Label Text="{Binding FechaEnvio, StringFormat='Envio: {0:dd/MM/yyyy}'}" FontSize="13" TextColor="#505050"/>
+                        </HorizontalStackLayout>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+                <Button Grid.Column="1"
+                        VerticalOptions="Center"
+                        BackgroundColor="Transparent"
+                        Padding="10"
+                        Command="{Binding EditarCarritoCommand}">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="AwesomeSolid" Glyph="&#xf304;" Size="20" Color="MidnightBlue"/>
+                    </Button.ImageSource>
+                </Button>
+            </Grid>
+        </Border>
+        <!--<Label Grid.Row="1"  Text="No hay productos en el carrito." IsVisible="{Binding NoExisteProductos}" HorizontalOptions="Center" VerticalOptions="Center" FontSize="Subtitle"/>-->
+
+        <!-- 2. CUERPO: Lista de Productos -->
+        <ScrollView Grid.Row="1" IsVisible="{Binding ExisteProductos}">
+            <CollectionView ItemsSource="{Binding ListaCarrito}" Margin="12,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,12" Padding="12" StrokeThickness="0" BackgroundColor="White">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10"/>
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="12">
+                                <!-- Imagen miniatura -->
+                                <Image Grid.Column="0" Source="{Binding Producto.ImagenSource}" WidthRequest="60" HeightRequest="60" Aspect="AspectFit"/>
+
+                                <!-- Info Izquierda -->
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="5">
+                                    <Label Text="{Binding Producto.Descripcion}" FontAttributes="Bold" FontSize="14" LineBreakMode="TailTruncation"/>
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Label Text="{Binding cantidad, StringFormat='Cant: {0}'}" FontSize="13" TextColor="Gray"/>
+                                        <Label Text="|" TextColor="LightGray"/>
+                                        <!--Boton ELIMINAR con icono-->
+                                        <Label Text="Eliminar" TextColor="IndianRed" FontSize="13" FontAttributes="Bold">
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding BindingContext.EliminarEventCommand, Source={x:RelativeSource AncestorType={x:Type ContentPage}}}" CommandParameter="{Binding}"/>
+                                            </Label.GestureRecognizers>
+                                        </Label>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <!-- Precio Derecha -->
+                                <Label Grid.Column="2" 
+                                       Text="{Binding total, StringFormat='{0:C}'}" 
+                                       TextColor="#1d94ab" 
+                                       FontAttributes="Bold" 
+                                       VerticalOptions="Center"
+                                       FontSize="15"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+
+        <!-- 3. ESTADO VACÍO -->
+        <Grid Grid.Row="1" IsVisible="{Binding NoExisteProductos}" ColumnDefinitions="*,*" Padding="30" VerticalOptions="Center">
+            <Image Grid.Column="0" Source="carrito_vacio1.png" HeightRequest="100"/>
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="10">
+                <Label Text="{Binding NombreSucursal, StringFormat='Tu carrito está vacío.'}" FontSize="Title" LineBreakMode="WordWrap" FontAttributes="Bold"/>
+                <Label Text="Cuando agregues productos aparecerán aquí." FontSize="Subtitle"/>
+            </VerticalStackLayout>
+        </Grid>
+        <StackLayout Grid.Row="2" Orientation="Horizontal" BackgroundColor="WhiteSmoke" Padding="10">
+            <Button Text="Regresar" HorizontalOptions="EndAndExpand" WidthRequest="150" BackgroundColor="#3E8EED" 
+                    Command="{Binding RegresarEventCommand}"
+                    ></Button>
+        </StackLayout>
+        <!-- 4. PIE DE PÁGINA: Total y Continuar -->
+        <Border Grid.Row="2" Padding="20" BackgroundColor="White" StrokeThickness="1" Stroke="#E0E0E0" IsVisible="{Binding ExisteProductos}">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="Total a pagar:" FontSize="10" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Text="{Binding TotalCarrito, StringFormat='{0:C}'}" FontSize="24" FontAttributes="Bold" TextColor="MidnightBlue"/>
+                </VerticalStackLayout>
+
+                <Button Grid.Column="1" 
+                        Text="GENERAR" 
+                        WidthRequest="160"
+                        HeightRequest="50"
+                        BackgroundColor="SeaGreen" 
+                        TextColor="White"
+                        CornerRadius="25"
+                        FontAttributes="Bold"
+                        IsEnabled="{Binding IsNotBusy}"
+                        Command="{Binding ContinuarEventCommand}"/>
+            </Grid>
+        </Border>
+        <!-- LOADER -->
+        <Grid Grid.RowSpan="3" 
+              IsVisible="{Binding IsBusy}"
+              BackgroundColor="#80000000"
+              InputTransparent="False"
+              ZIndex="999">
+
+            <VerticalStackLayout
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Spacing="15">
+
+                <Border
+                    Padding="25"
+                    BackgroundColor="White"
+                    StrokeThickness="0">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="25"/>
+                    </Border.StrokeShape>
+
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Offset="0,4"
+                            Radius="10"
+                            Opacity="0.2"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <ActivityIndicator
+                            IsRunning="True"
+                            WidthRequest="50"
+                            HeightRequest="50"
+                            Color="SeaGreen" />
+
+                        <Label
+                            Text="Procesando..."
+                            HorizontalOptions="Center"
+                            FontAttributes="Bold"
+                            TextColor="Black" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </VerticalStackLayout>
+
+        </Grid>
+    </Grid>
+</ContentPage>

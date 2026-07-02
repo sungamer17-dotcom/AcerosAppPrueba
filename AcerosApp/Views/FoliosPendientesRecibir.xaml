@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.FoliosPendientesRecibir"
+             Title="FoliosPendientesRecibir">
+    <Shell.TitleView>
+        <Grid  ColumnDefinitions="Auto, *, Auto" 
+           HorizontalOptions="FillAndExpand" 
+           VerticalOptions="Center"
+           Padding="0">
+            <Image Grid.Column="1"
+               Source="acerossinfondo.png"
+               HeightRequest="70"
+               Aspect="AspectFit"
+               HorizontalOptions="Center"
+               Margin="-60,0,0,0"/>
+        </Grid>
+    </Shell.TitleView>
+    <Grid>
+         <VerticalStackLayout>
+                <Label Text="FOLIOS TRASLADADOS" FontSize="16" FontAttributes="Bold" TextColor="MidnightBlue" Margin="10,5,0,0"/>
+            <Grid Grid.Row="1" Margin="5" RowDefinitions="Auto,*">
+                <Grid Grid.Row="0" BackgroundColor="LightGray" ColumnDefinitions="Auto,*" ColumnSpacing="5" Padding="5">
+                    <Label Grid.Column="0" Text="FOLIO" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="1" Text="FECHA" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                </Grid>
+                <CollectionView Grid.Row="1" ItemsSource="{Binding Traslados}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5" Padding="5">
+                                <Label Grid.Column="0" Text="{Binding Folio}" FontSize="10"/>
+                                <Label Grid.Column="1" Text="{Binding Fecha}" FontSize="10"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+         </VerticalStackLayout>
+    </Grid>
+</ContentPage>

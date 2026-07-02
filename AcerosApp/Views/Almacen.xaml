@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.Almacen"
+             Title="Almacen">
+    <Shell.TitleView>
+        <Grid HorizontalOptions="FillAndExpand" VerticalOptions="Center">
+            <Image 
+               Source="acerossinfondo.png"
+               HeightRequest="70"
+               Aspect="AspectFit"
+               HorizontalOptions="Center"
+               Margin="-60,0,0,0"/>
+        </Grid>
+    </Shell.TitleView>
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20">
+                <!--SWITCH ALMACEN-->
+                <Border Stroke="#E0E4EC" StrokeShape="RoundRectangle 12" BackgroundColor="White" Padding="15,10">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="4" Opacity="0.05"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="TIPO DE ALMACÉN" FontSize="11" FontAttributes="Bold" TextColor="DarkSlateGray" Margin="110,0,0,0"/>
+                        <Grid ColumnDefinitions="*,Auto,*">
+                            <Label Grid.Column="0" Text="EXTERNO" FontSize="18" FontAttributes="Bold" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,10,0"/>
+                            <Switch Grid.Column="1" x:Name="TipoAlmacenSwitch" HorizontalOptions="Center" Toggled="TipoAlmacenSwitch_Toggled"/>
+                            <Label Grid.Column="2" Text="INTERNO" FontSize="18" FontAttributes="Bold" HorizontalOptions="Start" VerticalOptions="Center" Margin="0,0,10,0"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+                <!--LISTA SUCURSALES-->
+                <Border Stroke="#E0E4EC" StrokeShape="RoundRectangle 12" BackgroundColor="White" Padding="15,10">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="4" Opacity="0.05"/>
+                    </Border.Shadow>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Label Grid.Column="0" FontFamily="AwesomeSolid" Text="&#xf3c5;" FontSize="18" TextColor="MidnightBlue" VerticalOptions="Center"/>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Sucursal de Operación" FontSize="11" FontAttributes="Bold" TextColor="DarkSlateGray"/>
+                            <Picker x:Name="SucursalPicker"
+                                    Title="Seleccionar sucursal..."
+                                    TextColor="MidnightBlue"
+                                    FontAttributes="Bold"
+                                    FontSize="15"
+                                    HorizontalOptions="Fill"
+                                    Margin="0,-5,0,0"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" FontFamily="AwesomeSolid" Text="&#xf0d7;" FontSize="14" TextColor="Gray" VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+                <!--LISTADO DE RUTAS-->
+                <HorizontalStackLayout>
+                    <Label Text="LISTADO DE RUTAS" FontSize="16" FontAttributes="Bold" TextColor="MidnightBlue" VerticalOptions="Center" Margin="5,2,2,0"/>
+                    <!--ICONO ACTUALIZAR-->
+                    <Border Stroke="MidnightBlue" StrokeThickness="1" StrokeShape="RoundRectangle 5" Padding="5" Margin="0,2,0,0">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnActualizarTapped"/>
+                        </Border.GestureRecognizers>
+                        <Label FontFamily="AwesomeSolid" Text="&#xf2f1;" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" TextColor="MidnightBlue"/>
+                    </Border>
+                </HorizontalStackLayout>
+                <Border Stroke="Black" StrokeThickness="1" HeightRequest="250" Margin="2,10,5,5"/>
+                <Label Text="FOLIOS PENDIENTES DE RECIBIR" FontSize="16" FontAttributes="Bold" TextColor="MidnightBlue" Margin="5,10,0,0"/>
+                <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween" AlignContent="Start" Direction="Row">
+                    <!--VENTAS RECOGIDAS-->
+                    <Grid WidthRequest="160" HeightRequest="120" Margin="0,5,5,5">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnVentasRecogidasTapped"/>
+                        </Grid.GestureRecognizers>
+                        <Border Stroke="#E0E4EC" StrokeShape="RoundRectangle 12" StrokeThickness="1">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal">
+                                        <VisualState.Setters>
+                                            <!-- CONTENEDOR OBLIGATORIO -->
+                                            <Setter Property="BackgroundColor" Value="White" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState Name="Pressed">
+                                        <VisualState.Setters>
+                                            <!-- CONTENEDOR OBLIGATORIO -->
+                                            <Setter Property="BackgroundColor" Value="Orange" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="8">
+                                <Label FontFamily="AwesomeSolid" Text="&#xf53a;" FontSize="28" HorizontalOptions="Center" TextColor="MidnightBlue"/>
+                                <Label Text="Ventas Recogidas" HorizontalOptions="Center" FontAttributes="Bold" TextColor="MidnightBlue" FontSize="14"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                    <!--TRANSFERENCIAS PENDIENTES-->
+                    <Grid WidthRequest="160" HeightRequest="120" Margin="5,5,0,5">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTransferenciasPendientesRecibirTapped"/>
+                        </Grid.GestureRecognizers>
+                        <Border Stroke="#E0E4EC" StrokeShape="RoundRectangle 12" StrokeThickness="1">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal">
+                                        <VisualState.Setters>
+                                            <!-- CONTENEDOR OBLIGATORIO -->
+                                            <Setter Property="BackgroundColor" Value="White" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState Name="Pressed">
+                                        <VisualState.Setters>
+                                            <!-- CONTENEDOR OBLIGATORIO -->
+                                            <Setter Property="BackgroundColor" Value="Orange" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="8">
+                                <Label FontFamily="AwesomeSolid" Text="&#xf362;" FontSize="28" HorizontalOptions="Center" TextColor="MidnightBlue"/>
+                                <Label Text="Transferencias" HorizontalOptions="Center" FontAttributes="Bold" TextColor="MidnightBlue" FontSize="14"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                    <!--FOLIOS TRASLADADOS PENDIENTES-->
+                    <Grid WidthRequest="160" HeightRequest="120" Margin="0,5,5,5">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFoliosPendientesRecibirTapped"/>
+                        </Grid.GestureRecognizers>
+                        <Border Stroke="#E0E4EC" StrokeShape="RoundRectangle 12" StrokeThickness="1">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal">
+                                        <VisualState.Setters>
+                                            <!-- CONTENEDOR OBLIGATORIO -->
+                                            <Setter Property="BackgroundColor" Value="White" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState Name="Pressed">
+                                        <VisualState.Setters>
+                                            <!-- CONTENEDOR OBLIGATORIO -->
+                                            <Setter Property="BackgroundColor" Value="Orange" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="8">
+                                <Label FontFamily="AwesomeSolid" Text="&#xf0c5;" FontSize="28" HorizontalOptions="Center" TextColor="MidnightBlue"/>
+                                <Label Text="Folios Trasladados" HorizontalOptions="Center" FontAttributes="Bold" TextColor="MidnightBlue" FontSize="14"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                    <!--ORDENES DE COMPRA PENDIENTES-->
+                    <Grid WidthRequest="160" HeightRequest="120" Margin="5,5,0,5">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnOrdenesCompraPendientesRecibirTapped"/>
+                        </Grid.GestureRecognizers>
+                        <Border Stroke="#E0E4EC" StrokeShape="RoundRectangle 12" StrokeThickness="1">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal">
+                                        <VisualState.Setters>
+                                            <!-- CONTENEDOR OBLIGATORIO -->
+                                            <Setter Property="BackgroundColor" Value="White" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState Name="Pressed">
+                                        <VisualState.Setters>
+                                            <!-- CONTENEDOR OBLIGATORIO -->
+                                            <Setter Property="BackgroundColor" Value="Orange" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="8">
+                                <Label FontFamily="AwesomeSolid" Text="&#xf15b;" FontSize="28" HorizontalOptions="Center" TextColor="MidnightBlue"/>
+                                <Label Text="Ordenes de Compra" HorizontalOptions="Center" FontAttributes="Bold" TextColor="MidnightBlue" FontSize="14"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </FlexLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

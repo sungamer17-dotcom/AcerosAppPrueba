@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.OperacionCarritoPopup"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+    <Border
+        Padding="25"
+        BackgroundColor="White"
+        StrokeThickness="0"
+        StrokeShape="RoundRectangle 25">
+
+        <VerticalStackLayout Spacing="25">
+            <!--Titulo-->
+            <Label
+                FontAttributes="Bold"
+                FontSize="22"
+                HorizontalOptions="Center"
+                Text="Seleccione el tipo de operación"
+                TextColor="MidnightBlue" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                <Border Grid.Column="0"
+                        Background="SeaGreen"
+                        Padding="15"
+                        StrokeThickness="0"
+                        HeightRequest="140">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="22"/>
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="Black"
+                                Offset="0,4"
+                                Radius="10"
+                                Opacity="0.2"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Venta_Clicked"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center"
+                                         HorizontalOptions="Center"
+                                         Spacing="15">
+                        <Label FontFamily="AwesomeSolid"
+                               Text="&#xf543;"
+                               FontSize="42"
+                               HorizontalOptions="Center"
+                               TextColor="White"/>
+                        <Label Text="VENTA"
+                               FontAttributes="Bold"
+                               FontSize="18"
+                               HorizontalOptions="Center"
+                               TextColor="White"/>
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1"
+                        Background="#2D89EF"
+                        Padding="15"
+                        StrokeThickness="0"
+                        HeightRequest="140">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="22"/>
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="Black"
+                                Offset="0,4"
+                                Radius="10"
+                                Opacity="0.2"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Cotizacion_Clicked"/>
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center"
+                                         HorizontalOptions="Center"
+                                         Spacing="15">
+                        <Label FontFamily="AwesomeSolid"
+                               Text="&#xf571;"
+                               FontSize="42"
+                               HorizontalOptions="Center"
+                               TextColor="White"/>
+                        <Label Text="COTIZACIÓN"
+                               FontAttributes="Bold"
+                               FontSize="18"
+                               HorizontalOptions="Center"
+                               TextColor="White"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Button
+                BackgroundColor="LightGray"
+                Clicked="Regresar_Clicked"
+                CornerRadius="18"
+                HeightRequest="45"
+                Text="Regresar"
+                TextColor="Black" />
+
+        </VerticalStackLayout>
+
+    </Border>
+</toolkit:Popup>

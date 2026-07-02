@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.VentasRecogidas"
+             Title="VentasRecogidas">
+    <Shell.TitleView>
+        <Grid  ColumnDefinitions="Auto, *, Auto" 
+           HorizontalOptions="FillAndExpand"
+           VerticalOptions="Center"
+           Padding="0">
+            <Image Grid.Column="1"
+               Source="acerossinfondo.png"
+               HeightRequest="70"
+               Aspect="AspectFit"
+               HorizontalOptions="Center"
+               Margin="-60,0,0,0"/>
+        </Grid>
+    </Shell.TitleView>
+    <Grid BackgroundColor="White">
+        <Grid RowDefinitions="Auto,*">
+            <Label Grid.Row="0" Text="VENTAS RECOGIDAS" FontSize="16" FontAttributes="Bold" TextColor="MidnightBlue" Margin="10,5,0,10"/>
+            <ScrollView Grid.Row="1" Orientation="Horizontal">
+                <!--EL ANCHO ES MAYOR QUE EL DE LA PANTALLA-->
+                <Grid WidthRequest="500" RowDefinitions="Auto,*" Margin="5">
+                    <Grid Grid.Row="0" BackgroundColor="MidnightBlue" ColumnDefinitions="60,120,80,120,Auto" ColumnSpacing="5" Padding="5">
+                        <Label Grid.Column="0" Text="FOLIO" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Start" TextColor="White"/>
+                        <Label Grid.Column="1" Text="CLIENTE" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Start" TextColor="White"/>
+                        <Label Grid.Column="2" Text="FECHA" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Start" TextColor="White"/>
+                        <Label Grid.Column="3" Text="SUCURSAL" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Start" TextColor="White"/>
+                        <Label Grid.Column="4" Text="TIPO" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Start" TextColor="White"/>
+                    </Grid>
+                    <!--REGISTROS-->
+                    <CollectionView x:Name="cvVentas" Grid.Row="1" ItemsSource="{Binding Ventas}" SelectionMode="Single">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid RowDefinitions="Auto,1" ColumnDefinitions="60,120,80,120,*" ColumnSpacing="3" Padding="5">
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup Name="CommonStates">
+                                            <VisualState Name="Normal">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="White" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState Name="Selected">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="LightBlue" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="OnVentaDoubleTapped"/>
+                                    </Grid.GestureRecognizers>
+                                    <Label Grid.Column="0" Text="{Binding Folio}" FontSize="12"/>
+                                    <Label Grid.Column="1" Text="{Binding Cliente}" FontSize="12"/>
+                                    <Label Grid.Column="2" Text="{Binding Fecha}" FontSize="12"/>
+                                    <Label Grid.Column="3" Text="{Binding Sucursal}" FontSize="12"/>
+                                    <Label Grid.Column="4" Text="{Binding Tipo}" FontSize="12"/>
+                                    <BoxView Grid.Row="1" Grid.ColumnSpan="8" HeightRequest="1" BackgroundColor="#D3D3D3"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentPage>

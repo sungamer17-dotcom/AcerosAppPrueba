@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.Ventas"
+             Title="Ventas">
+
+    <Shell.TitleView>
+        <Grid  ColumnDefinitions="Auto, *, Auto" 
+           HorizontalOptions="FillAndExpand" 
+           VerticalOptions="Center"
+           Padding="0">
+            <Image Grid.Column="1"
+               Source="acerossinfondo.png"
+               HeightRequest="70"
+               Aspect="AspectFit"
+               HorizontalOptions="Center"/>
+            <Grid Grid.Column="2" 
+              HorizontalOptions="End" 
+              VerticalOptions="Center"
+              Margin="0,0,10,0"
+              WidthRequest="45"
+              HeightRequest="45">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCarritoClicked"/>
+                </Grid.GestureRecognizers>
+                <!--ICONO DEL CARRITO-->
+                <Image VerticalOptions="Center" HorizontalOptions="Center">
+                    <Image.Source>
+                        <FontImageSource
+                    FontFamily="AwesomeSolid"
+                    Glyph="&#xf07a;"
+                    Size="25"
+                    Color="MidnightBlue"/>
+                    </Image.Source>
+                </Image>
+                <!--Punto rojo(contador carrito)-->
+                <Border x:Name="CartBadge"
+                    Background="Red"
+                    Style="{x:Null}"
+                    StrokeThickness="0"
+                    HeightRequest="17"
+                    WidthRequest="17"
+                    Padding="0"
+                    HorizontalOptions="End"
+                    VerticalOptions="Start"
+                    TranslationX="5"
+                    TranslationY="-3"
+                    IsVisible="False">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8.5"/>
+                    </Border.StrokeShape>
+                    <Label x:Name="CartCountLabel"
+                       Text="0"
+                       TextColor="White"
+                       FontSize="10"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center"/>
+                </Border>
+            </Grid>
+        </Grid>
+    </Shell.TitleView>
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <Border Grid.Row="0" 
+                Margin="20,10,20,0" 
+                Padding="15" 
+                BackgroundColor="WhiteSmoke">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10"/>
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.1"/>
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*, Auto">
+                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                    <Label Text="INFORMACION DEL CARRITO" FontSize="10" TextColor="#707070" FontAttributes="Bold" CharacterSpacing="1"/>
+                    <Label Text="{Binding NombreCliente}" FontAttributes="Bold" TextColor="MidnightBlue" FontSize="18"/>
+                    <HorizontalStackLayout Spacing="15" Margin="0,5,0,0">
+                        <HorizontalStackLayout Spacing="5">
+                            <Label FontFamily="AwesomeSolid" Text="&#xf09d;" FontSize="14" TextColor="Black" VerticalOptions="Center"/>
+                            <Label Text="{Binding TipoPago, StringFormat='Pago: {0}'}" FontSize="13" TextColor="#505050"/>
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="5">
+                            <Label FontFamily="AwesomeSolid" Text="&#xf0d1;" FontSize="14" TextColor="Black" VerticalOptions="Center"/>
+                            <Label Text="{Binding FormaEntrega, StringFormat='Entrega: {0}'}" FontSize="13" TextColor="#505050"/>
+                        </HorizontalStackLayout>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="15" Margin="0,2,0,0">
+                        <HorizontalStackLayout Spacing="5">
+                            <Label FontFamily="AwesomeSolid" Text="&#xf494;" FontSize="14" TextColor="Black" VerticalOptions="Center"/>
+                            <Label Text="{Binding Inventario, StringFormat='Inv: {0}'}" FontSize="13" TextColor="#505050"/>
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="5">
+                            <Label FontFamily="AwesomeSolid" Text="&#xf073;" FontSize="14" TextColor="Black" VerticalOptions="Center"/>
+                            <Label Text="{Binding FechaEnvio, StringFormat='Envio: {0:dd/MM/yyyy}'}" FontSize="13" TextColor="#505050"/>
+                        </HorizontalStackLayout>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+                <Button Grid.Column="1"
+                        VerticalOptions="Center"
+                        BackgroundColor="Transparent"
+                        Padding="10"
+                        Command="{Binding EditarCarritoCommand}">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="AwesomeSolid" Glyph="&#xf304;" Size="20" Color="MidnightBlue"/>
+                    </Button.ImageSource>
+                </Button>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1">
+            <!-- Buscador -->
+            <SearchBar x:Name="BuscarProducto"
+                       Placeholder="Buscar producto"
+                       Margin="20,20,20,0"
+                       Focused="BuscarProducto_Focused"
+                       Unfocused="BuscarProducto_Unfocused"
+                       TextChanged="BuscarProducto_TextChanged"
+                       SearchButtonPressed="BuscarProducto_SearchButtonPressed"/>
+        </Grid>
+        <Label x:Name="TituloSeccion"
+               Grid.Row="2"
+               Text=""
+               FontSize="18"
+               FontAttributes="Bold"
+               TextColor="MidnightBlue"
+               Margin="20,10,20,5"/>
+        <!--Productos seleccionados-->
+        <CollectionView x:Name="ProductosDisp"
+                        Grid.Row="3"
+                        Margin="20,0"
+                        SelectionMode="None"
+                        ItemSizingStrategy="MeasureFirstItem"
+                        ItemsUpdatingScrollMode="KeepScrollOffset"
+                        RemainingItemsThreshold="4">
+            <!--Configuracion de 2 columnas-->
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="#E0E0E0"
+                            StrokeShape="RoundRectangle 15"
+                            Padding="15"
+                            BackgroundColor="#F8F8F8"
+                            Margin="0,5"
+                            HeightRequest="140">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnProductoTap" CommandParameter="{Binding .}"/>
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto" RowSpacing="5">
+                            <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                                   Text="{Binding Descripcion}"
+                                   FontAttributes="Bold"
+                                   FontSize="16"
+                                   TextColor="Black"
+                                   LineBreakMode="TailTruncation"
+                                   MaxLines="1">
+                            </Label>
+                            <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Spacing="10" VerticalOptions="Center">
+                                <Label Text="{Binding Existencia, StringFormat='Existencia: {0}'}"
+                                       FontSize="12"
+                                       VerticalOptions="Center">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding ExistenciaBaja}" Value="True">
+                                            <Setter Property="TextColor" Value="Red"/>
+                                            <Setter Property="FontAttributes" Value="Bold"/>
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding ExistenciaBaja}" Value="False">
+                                            <Setter Property="TextColor" Value="Gray"/>
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <HorizontalStackLayout VerticalOptions="Center" Spacing="8">
+                                    <Button FontFamily="AwesomeSolid"
+                                            Text="&#xf068;"
+                                            FontSize="10"
+                                            WidthRequest="28" HeightRequest="28" CornerRadius="14"
+                                            Padding="0" BackgroundColor="#E0E0E0" TextColor="Black"
+                                            Clicked="OnRestarCantidad_Clicked" CommandParameter="{Binding .}"/>
+                                    <Label Text="{Binding Cantidad}" 
+                                           VerticalOptions="Center" FontAttributes="Bold" FontSize="16"
+                                           WidthRequest="20" HorizontalTextAlignment="Center"/>
+                                    <Button FontFamily="AwesomeSolid"
+                                            Text="+"
+                                            FontSize="12"
+                                            WidthRequest="28" HeightRequest="28" CornerRadius="14"
+                                            Padding="0" BackgroundColor="#E0E0E0" TextColor="Black"
+                                            Clicked="OnSumarCantidad_Clicked" CommandParameter="{Binding .}"/>
+                                </HorizontalStackLayout>
+                            </HorizontalStackLayout>
+                            <Label Grid.Row="2" Grid.Column="0"
+                                   Text="{Binding Precio, StringFormat='${0:F2}'}"
+                                   TextColor="#FF6A00"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="End"/>
+                            <Button Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" 
+                                    FontFamily="AwesomeSolid"
+                                    Text="&#xf217;"
+                                    FontSize="20"
+                                    BackgroundColor="MidnightBlue"
+                                    TextColor="White"
+                                    HeightRequest="50"
+                                    WidthRequest="50"
+                                    CornerRadius="25"
+                                    Clicked="OnAgregarCarrito_Clicked"
+                                    CommandParameter="{Binding .}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Grid x:Name="PanelBusquedaVacia"
+              Grid.Row="3"
+              IsVisible="True"
+              ColumnDefinitions="*,*"
+              Padding="30"
+              VerticalOptions="Center">
+            <Image Grid.Column="0"
+                   Source="buscar_producto.png"
+                   HeightRequest="100" />
+            <VerticalStackLayout Grid.Column="1"
+                                 VerticalOptions="Center"
+                                 Spacing="10">
+                <Label Text="Busca un producto"
+                       FontSize="Title"
+                       FontAttributes="Bold"
+                       LineBreakMode="WordWrap"/>
+
+                <Label Text="Escribe el nombre, código o descripción para comenzar." FontSize="Subtitle"/>
+            </VerticalStackLayout>
+        </Grid>
+        <Grid x:Name="PanelSinResultado"
+              Grid.Row="3"
+              IsVisible="False"
+              ColumnDefinitions="*,*"
+              Padding="30"
+              VerticalOptions="Center">
+            <Image Grid.Column="0"
+                   Source="sin_resultados.png"
+                   HeightRequest="100"/>
+            <VerticalStackLayout Grid.Column="1"
+                                 VerticalOptions="Center"
+                                 Spacing="10">
+                <Label Text="Prueba con otro nombre, código o descripción." FontSize="Subtitle"/>
+            </VerticalStackLayout>
+        </Grid>
+        <!-- Panel flotante -->
+        <Border x:Name="PanelBusqueda"
+                Grid.Row="1"
+                IsVisible="False"
+                BackgroundColor="White"
+                Stroke="Gray"
+                StrokeShape="RoundRectangle 10"
+                Padding="10"
+                Margin="20,75,20,0"
+                ZIndex="50"
+                VerticalOptions="Start"
+                HeightRequest="250"
+                Shadow="{Shadow Brush=Black, Offset='0,5', Radius=20, Opacity=0.3}">
+            <CollectionView x:Name="ListaProductos"
+                            HeightRequest="230"
+                            SelectionMode="Single"
+                            SelectionChanged="ListaProductos_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="LightGray"
+                                StrokeShape="RoundRectangle 10"
+                                StrokeThickness="1"
+                                BackgroundColor="#F9F9F9"
+                                Padding="10"
+                                Margin="5">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding Descripcion}"
+                                       FontSize="16"
+                                       Padding="10"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+        <!--Indicador de carga-->
+        <Grid x:Name="CargandoOverlay"
+              Grid.Row="0"
+              Grid.RowSpan="4"
+              IsVisible="False"
+              HorizontalOptions="Fill"
+              VerticalOptions="Fill"
+              BackgroundColor="#B0FFFFFF"
+              ZIndex="100">
+            <VerticalStackLayout VerticalOptions="Center"
+                                 HorizontalOptions="Center"
+                                 Spacing="12">
+                <ActivityIndicator IsRunning="true"
+                                   Color="MidnightBlue"
+                                   HeightRequest="50"
+                                   WidthRequest="50"/>
+                <Label Text="Cargando..." 
+                       TextColor="MidnightBlue" 
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

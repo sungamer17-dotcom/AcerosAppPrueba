@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.Logistica"
+             Title="Logistica">
+    <Shell.TitleView>
+        <Grid  ColumnDefinitions="Auto, *, Auto" 
+           HorizontalOptions="FillAndExpand" 
+           VerticalOptions="Center"
+           Padding="0">
+            <Image Grid.Column="1"
+               Source="acerossinfondo.png"
+               HeightRequest="70"
+               Aspect="AspectFit"
+               HorizontalOptions="Center"/>
+        </Grid>
+    </Shell.TitleView>
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout>
+                <HorizontalStackLayout>
+                    <Label Text="VENTAS ASIGNADAS A ENTREGA" FontSize="16" FontAttributes="Bold" TextColor="MidnightBlue" VerticalOptions="Center" Margin="5,2,2,0"/>
+                </HorizontalStackLayout>
+                <Border Stroke="Black" StrokeThickness="1" HeightRequest="300" Margin="2,10,5,5"/>
+                <!--SUCURSALES-->
+                <Border Stroke="#E0E4EC" StrokeShape="RoundRectangle 12" BackgroundColor="White" Padding="15,10">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="4" Opacity="0.05"/>
+                    </Border.Shadow>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Label Grid.Column="0" FontFamily="AwesomeSolid" Text="&#xf3c5;" FontSize="18" TextColor="MidnightBlue" VerticalOptions="Center"/>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Sucursal de Operación" FontSize="11" FontAttributes="Bold" TextColor="DarkSlateGray"/>
+                            <Picker x:Name="SucursalPicker"
+                                    Title="Seleccionar sucursal..."
+                                    TextColor="MidnightBlue"
+                                    FontAttributes="Bold"
+                                    FontSize="15"
+                                    HorizontalOptions="Fill"
+                                    Margin="0,-5,0,0"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" FontFamily="AwesomeSolid" Text="&#xf0d7;" FontSize="14" TextColor="Gray" VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+                <!--TIPO DE DOCUMENTO-->
+                <Border Stroke="#E0E4EC" StrokeShape="RoundRectangle 12" BackgroundColor="White" Padding="15,10">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="4" Opacity="0.05"/>
+                    </Border.Shadow>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Label Grid.Column="0" FontFamily="AwesomeSolid" Text="&#xf15b;" FontSize="18" TextColor="MidnightBlue" VerticalOptions="Center"/>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Tipos de Documento" FontSize="11" FontAttributes="Bold" TextColor="DarkSlateGray"/>
+                            <Picker x:Name="FolioPicker"
+                                   Title="Seleccionar Tipo Folio..."
+                                   TextColor="MidnightBlue"
+                                   FontAttributes="Bold"
+                                   FontSize="15"
+                                   HorizontalOptions="Fill"
+                                   Margin="0,-5,0,0"
+                                   SelectedIndexChanged="FolioPicker_SelectedIndexChanged"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" FontFamily="AwesomeSolid" Text="&#xf0d7;" FontSize="14" TextColor="Gray" VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+                <!--FOLIOS EN ESPERA-->
+                <HorizontalStackLayout>
+                    <Label Text="FOLIOS EN ESPERA DE ASIGNACION DE RUTA" FontSize="16" FontAttributes="Bold" TextColor="MidnightBlue" VerticalOptions="Center" Margin="5,2,2,0"/>
+                </HorizontalStackLayout>
+                <Border Stroke="Black" StrokeThickness="1" HeightRequest="250" Margin="2,10,5,5"/>
+                <FlexLayout>
+                    <Grid WidthRequest="350" HeightRequest="60" Margin="5,5,2,5">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnHistorialRutasTapped"/>
+                        </Grid.GestureRecognizers>
+                        <Border Stroke="#E0E4EC" StrokeShape="RoundRectangle 12" StrokeThickness="1">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup Name="CommonStates">
+                                    <VisualState Name="Normal">
+                                        <VisualState.Setters>
+                                            <!-- CONTENEDOR OBLIGATORIO -->
+                                            <Setter Property="BackgroundColor" Value="White" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState Name="Pressed">
+                                        <VisualState.Setters>
+                                            <!-- CONTENEDOR OBLIGATORIO -->
+                                            <Setter Property="BackgroundColor" Value="Orange" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto" Padding="15,0">
+                                    <Label Grid.Column="0" Text="HISTORIAL DE RUTAS" VerticalOptions="Center" FontAttributes="Bold" TextColor="MidnightBlue" FontSize="14"/>
+                                    <Label Grid.Column="1" FontFamily="AwesomeSolid" Text="&#xf054;" FontSize="28" VerticalOptions="Center" TextColor="MidnightBlue"/>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </FlexLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

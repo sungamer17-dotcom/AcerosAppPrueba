@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.DetalleProducto"
+             Title="Producto">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <!-- Imagen del producto -->
+            <Frame CornerRadius="20"
+                   Padding="10"
+                   HasShadow="True"
+                   BackgroundColor="White">
+
+                <Image HeightRequest="260"
+                       Aspect="AspectFit"
+                       Source="{Binding Producto.ImagenSource}" />
+
+            </Frame>
+            <!-- Nombre -->
+            <Label Text="{Binding Producto.Descripcion}"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="Black"/>
+            <!-- Precio -->
+            <Label Text="{Binding Producto.Precio, StringFormat='${0:F2}'}"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="#F57C00"/>
+            <Label Text="🔥 Ultimas piezas"
+                   TextColor="OrangeRed"
+                   FontAttributes="Bold"
+                   FontSize="20"
+                   HorizontalOptions="Center"
+                   IsVisible="False">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label"
+                                 Binding="{Binding Producto.EsUltimasPiezas}"
+                                 Value="False">
+                        <Setter Property="IsVisible" Value="False"/>
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+            <!-- Stock -->
+            <Label Text="{Binding Producto.Existencia, StringFormat='Existencia: {0}'}"
+                   FontSize="14">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label"
+                                 Binding="{Binding Producto.Existencia}"
+                                 Value="0">
+                        <Setter Property="TextColor"
+                                Value="Red"/>
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+
+            <BoxView HeightRequest="1"
+                     BackgroundColor="#E0E0E0"/>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Informacion del producto"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="MidnightBlue"/>
+                <BoxView HeightRequest="1"
+                         BackgroundColor="#E0E0E0"/>
+                <!--Categoria-->
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Text="Categoria"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+                    <Label Grid.Column="1"
+                           Text="{Binding Producto.CategoriaProducto}"
+                           HorizontalOptions="End"
+                           FontSize="16"/>
+                </Grid>
+                <!--Marca-->
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Text="Marca"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+                    <Label Grid.Column="1"
+                           Text="{Binding Producto.MarcaProducto}"
+                           HorizontalOptions="End"
+                           FontSize="16"/>
+                </Grid>
+                <!--Peso-->
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Text="Peso(Kg)"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+                    <Label Grid.Column="1"
+                           Text="{Binding Producto.Peso}"
+                           HorizontalOptions="End"
+                           FontSize="16"/>
+                </Grid>
+            </VerticalStackLayout>
+            <!-- Selector cantidad -->
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                  Margin="0,20,0,0">
+
+                <Button Text="-"
+                        Clicked="OnRestarClicked"
+                        WidthRequest="50"
+                        HeightRequest="50"
+                        FontSize="20"
+                        BackgroundColor="MidnightBlue"
+                        TextColor="White"/>
+
+                <Label Grid.Column="1"
+                       Text="{Binding Cantidad}"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+                <Button Grid.Column="2"
+                        Text="+"
+                        Clicked="OnSumarClicked"
+                        WidthRequest="50"
+                        HeightRequest="50"
+                        FontSize="20"
+                        BackgroundColor="MidnightBlue"
+                        TextColor="White"/>
+
+            </Grid>
+            <!-- Botón agregar -->
+            <Button x:Name="BtnAgregar"
+                    Text="Agregar al carrito"
+                    Clicked="OnAgregarClicked"
+                    Margin="0,10,0,20"
+                    HeightRequest="55"
+                    FontSize="18"
+                    BackgroundColor="#F57C00"
+                    TextColor="White"
+                    CornerRadius="12">
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                                 Binding="{Binding Producto.Existencia}"
+                                 Value="0">
+                        <Setter Property="IsEnabled"
+                                Value="False"/>
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.OrdenesCompraPendientes"
+             Title="OrdenesCompraPendientes">
+    <Shell.TitleView>
+        <Grid  ColumnDefinitions="Auto, *, Auto" 
+           HorizontalOptions="FillAndExpand" 
+           VerticalOptions="Center"
+           Padding="0">
+            <Image Grid.Column="1"
+               Source="acerossinfondo.png"
+               HeightRequest="70"
+               Aspect="AspectFit"
+               HorizontalOptions="Center"
+               Margin="-60,0,0,0"/>
+        </Grid>
+    </Shell.TitleView>
+    <Grid>
+        <Label Text="ORDENES DE COMPRA" FontSize="16" FontAttributes="Bold" TextColor="MidnightBlue" Margin="10,5,0,0"/>
+        <Grid RowDefinitions="Auto,*">
+            <Grid Grid.Row="1" Margin="5" RowDefinitions="Auto,*">
+                <Grid Grid.Row="0" BackgroundColor="MidnightBlue" ColumnDefinitions="80,180,80" ColumnSpacing="5" Padding="5">
+                    <Label Grid.Column="0" Text="FOLIO" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Start" TextColor="White"/>
+                    <Label Grid.Column="1" Text="PROVEEDOR" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Start" TextColor="White"/>
+                    <Label Grid.Column="2" Text="FECHA" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Start" TextColor="White"/>
+                </Grid>
+                <CollectionView x:Name="cvOrden" Grid.Row="1" ItemsSource="{Binding Ordenes}" SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid RowDefinitions="Auto,1" ColumnDefinitions="80,180,*" ColumnSpacing="3" Padding="5">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup Name="CommonStates">
+                                        <VisualState Name="Normal">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="White" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="LightBlue" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="OnOrdenesDoubleTapped"/>
+                                </Grid.GestureRecognizers>
+                                <Label Grid.Column="0" Text="{Binding Folio}" FontSize="12"/>
+                                <Label Grid.Column="1" Text="{Binding Proveedor}" FontSize="12"/>
+                                <Label Grid.Column="2" Text="{Binding Fecha}" FontSize="12"/>
+                                <BoxView Grid.Row="1" Grid.ColumnSpan="5" HeightRequest="1" BackgroundColor="#D3D3D3"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

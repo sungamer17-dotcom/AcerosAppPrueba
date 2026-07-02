@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="AcerosApp.AppShell"
+    x:Name="shell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:sf="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:pages="clr-namespace:AcerosApp.Pages"
+    xmlns:views="clr-namespace:AcerosApp.Views"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.FlyoutWidth="250"
+    Shell.FlyoutBackgroundColor="MidnightBlue"
+    Title="AcerosCymapac"
+    FlyoutHeaderBehavior="CollapseOnScroll">
+
+    
+
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="#3B5958"
+              Padding="20"
+              HeightRequest="200"
+              RowDefinitions="Auto,Auto,Auto">
+            <Border Stroke="White"
+                    StrokeThickness="2"
+                    HeightRequest="90"
+                    WidthRequest="90"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="45"/>
+                </Border.StrokeShape>
+                <Image x:Name="ImgEmpleado"
+                       Aspect="AspectFill"
+                       HeightRequest="90"
+                       WidthRequest="90">
+                    <Image.Source>
+                        <FontImageSource FontFamily="AwesomeSolid"
+                                         Glyph="&#xf2bd;"
+                                         Color="White"
+                                         Size="80"/>
+                    </Image.Source>
+                </Image>
+            </Border>
+            <!--Nombre del Usuario-->
+            <Label x:Name="lblNombreEmpleado"
+                   Grid.Row="1"
+                   Text=""
+                   TextColor="White"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,2"/>
+            <!--Puesto/Cargo-->
+            <Label x:Name="lblPuestoEmpleado"
+                   Grid.Row="2"
+                   Text=""
+                   TextColor="#D1D1D1"
+                   FontSize="14"
+                   HorizontalOptions="Center"/>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid Padding="10" VerticalOptions="Center">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup Name="CommonStates">
+                        <VisualState Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="Transparent" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState Name="Selected">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#F57C00" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+
+                <Grid ColumnDefinitions="Auto,*" VerticalOptions="Center">
+                    <Image Grid.Column="0"
+                       Source="{Binding Icon}"
+                       WidthRequest="24"
+                       HeightRequest="24"
+                       Margin="0,0,10,0"
+                       VerticalOptions="Center" />
+                    <Label Grid.Column="1"
+                       Text="{Binding Title}"
+                       TextColor="White"
+                       FontAttributes="Bold"
+                       FontSize="20"
+                       VerticalOptions="Center" />
+                </Grid>
+
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+    <FlyoutItem Title="Inicio" Route="MenuPrincipal">
+        <FlyoutItem.Icon>
+            <FontImageSource
+                FontFamily="AwesomeSolid"
+                Glyph="&#xf015;"
+                Size="24"
+                Color="White"/>
+        </FlyoutItem.Icon>
+        <ShellContent ContentTemplate="{DataTemplate views:MenuPrincipal}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Venta" Route="Ventas">
+        <FlyoutItem.Icon>
+            <FontImageSource
+                FontFamily="AwesomeSolid"
+                Glyph="&#xf02b;"
+                Size="24"
+                Color="White"/>
+        </FlyoutItem.Icon>
+        <ShellContent ContentTemplate="{DataTemplate views:Ventas}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Almacen" Route="Almacen">
+        <FlyoutItem.Icon>
+            <FontImageSource
+                FontFamily="AwesomeSolid"
+                Glyph="&#xf494;"
+                Size="24"
+                Color="White"/>
+        </FlyoutItem.Icon>
+        <ShellContent ContentTemplate="{DataTemplate views:Almacen}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Logistica" Route="Logistica">
+        <FlyoutItem.Icon>
+            <FontImageSource
+                FontFamily="AwesomeSolid"
+                Glyph="&#xf494;"
+                Size="24"
+                Color="White"/>
+        </FlyoutItem.Icon>
+        <ShellContent ContentTemplate="{DataTemplate views:Logistica}" />
+    </FlyoutItem>
+    <!-- Boton Cerrar Sesion -->
+    <Shell.FlyoutFooter>
+        <StackLayout Padding="10">
+            <Button
+                Text="Cerrar sesión"
+                BackgroundColor="#B00020"
+                TextColor="White"
+                Clicked="OnCerrarSesion_Clicked">
+                <Button.ImageSource>
+                    <FontImageSource
+                        FontFamily="AwesomeSolid"
+                        Glyph="&#xf2f5;"
+                        Size="20"
+                        Color="White"/>
+                </Button.ImageSource>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup Name="CommonStates">
+
+                        <VisualState Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#B00020"/>
+                            </VisualState.Setters>
+                        </VisualState>
+
+                        <VisualState Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="DarkRed"/>
+                            </VisualState.Setters>
+                        </VisualState>
+
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+            </Button>
+        </StackLayout>
+    </Shell.FlyoutFooter>
+
+</Shell>

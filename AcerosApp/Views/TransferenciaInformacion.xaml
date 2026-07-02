@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.TransferenciaInformacion"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+    <VerticalStackLayout Padding="20" Spacing="15" BackgroundColor="White">
+        <Border Stroke="#E0E4EC" StrokeShape="RoundRectangle 12" BackgroundColor="White" Padding="15,10">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,2" Radius="4" Opacity="0.05"/>
+            </Border.Shadow>
+            <VerticalStackLayout Spacing="10">
+                <Label Text="DETALLES DE TRANSFERENCIA" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" TextColor="MidnightBlue"/>
+            </VerticalStackLayout>
+        </Border>
+        <HorizontalStackLayout>
+            <Label Text="FOLIO: " TextColor="MidnightBlue" FontSize="16" FontAttributes="Bold"/>
+            <Label x:Name="lblFolio" TextColor="Black" FontSize="16"/>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout>
+            <Label Text="SUCURSAL ORIGEN: " TextColor="MidnightBlue" FontSize="16" FontAttributes="Bold"/>
+            <Label x:Name="lblSucursal" TextColor="Black" FontSize="16"/>
+        </HorizontalStackLayout>
+        <Grid>
+            <!--COLUMNAS-->
+            <ScrollView Orientation="Horizontal">
+                <VerticalStackLayout Spacing="0">
+                    <Grid RowDefinitions="Auto,*">
+                        <Grid Grid.Row="0" BackgroundColor="MidnightBlue" ColumnDefinitions="120,100,100" Padding="5">
+                            <!--<Label Grid.Column="0" Text="FOLIO" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Start" TextColor="White"/>-->
+                            <Label Grid.Column="0" Text="PRODUCTO" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Center" TextColor="White"/>
+                            <Label Grid.Column="1" Text="CANT. TRANSF." FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="End" TextColor="White"/>
+                            <Label Grid.Column="2" Text="CANT. RECIBIDA" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="End" TextColor="White"/>
+                        </Grid>
+                        <!--REGISTROS-->
+                        <CollectionView Grid.Row="1" x:Name="cvTransferencias" HeightRequest="200" SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid RowDefinitions="Auto,1" ColumnDefinitions="120,100,100" Padding="5">
+                                        <Label Grid.Column="0" Text="{Binding ProductoDescripcion}" FontSize="12"/>
+                                        <Label Grid.Column="1" Text="{Binding CantidadTransferida}" FontSize="12" HorizontalTextAlignment="Center"/>
+                                        <Label Grid.Column="2" Text="{Binding CantidadTotal}" FontSize="12" HorizontalTextAlignment="Center"/>
+                                        <Label Grid.Column="3" Text="{Binding Recibido}" FontSize="12"/>
+                                        <BoxView Grid.Row="1" Grid.ColumnSpan="3" HeightRequest="1" BackgroundColor="#D3D3D3"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+            <Button Text="GUARDAR" Clicked="OnGuardarClicked" BackgroundColor="Green" TextColor="White" />
+            <Button Text="CANCELAR" Clicked="OnCancelarClicked" BackgroundColor="Red" TextColor="White" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</toolkit:Popup>

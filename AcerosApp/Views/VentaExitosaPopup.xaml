@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcerosApp.Views.VentaExitosaPopup"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+    <Border Padding="25"
+            BackgroundColor="#1E1E1E"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 15">
+        <VerticalStackLayout Spacing="18"
+                             HorizontalOptions="Center">
+            <!--Palomita-->
+            <Image x:Name="IconoExito"
+                   WidthRequest="90"
+                   HeightRequest="90"
+                   HorizontalOptions="Center"
+                   Opacity="0"
+                   Scale="0.5">
+                <Image.Source>
+                    <FontImageSource Glyph="&#xf058;"
+                                     FontFamily="AwesomeSolid"
+                                     Color="#00E676"
+                                     Size="90"/>
+                </Image.Source>
+            </Image>
+            <!--Titulo-->
+            <Label x:Name="lblTitulo"
+                   FontSize="26"
+                   HorizontalOptions="Center"
+                   TextColor="MidnightBlue"
+                   FontAttributes="Bold"/>
+            
+            <!--Texto-->
+            <Label x:Name="lblMensaje" 
+                   FontSize="16"
+                   HorizontalOptions="Center"/>
+            
+            <!--Folio-->
+            <Label x:Name="lblFolio" 
+                   FontSize="42"
+                   HorizontalOptions="Center"
+                   TextColor="Orange"
+                   FontAttributes="Bold"/>
+
+            <!-- Boton -->
+            <Button
+                BackgroundColor="MidnightBlue"
+                CornerRadius="14"
+                Clicked="Cerrar_Clicked"
+                Text="Aceptar"
+                TextColor="White"/>
+        </VerticalStackLayout>
+    </Border>
+</toolkit:Popup>
